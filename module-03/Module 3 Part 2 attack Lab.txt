@@ -1,0 +1,85 @@
+TITLE: Thinking Like the Attacker: Three MITRE ATT&CK Techniques I Studied
+
+Module 3 Lab, Part 2 of 3
+
+Defenders usually talk about alerts, tools and patches. The MITRE ATT&CK framework talks about something else: what attackers actually do, step by step, based on real incidents. In the second part of my Module 3 lab, I used it to study three techniques: Phishing for Information, Data Encoding, and Disk Wipe. Each one sits at a very different point of an attack, which made them a good set to compare.
+
+HOW THE MATRIX IS ORGANIZED
+
+ATT&CK is laid out as a matrix.
+
+Tactics are the column titles. A tactic is the attacker's goal at one stage, such as Reconnaissance or Impact.
+Techniques are the cells under each tactic. A technique is how the attacker reaches that goal.
+Sub-techniques are more specific versions of a technique.
+Each technique page also lists real groups that have used it (procedure examples), ways to reduce the risk (mitigations) and ways to spot it (detection).
+
+Reading the columns from left to right roughly follows the life of an attack: Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact.
+
+That is 15 tactics. My course material said there are 14 and that Command and Control is the 12th. The website I opened has changed since. I believe Defense Evasion was split into Stealth and Defense Impairment, but I have not confirmed that. The lesson is that the framework keeps updating, so a screenshot in a course is a snapshot.
+
+The IDs are easy to learn once you notice the pattern. Tactics start with TA (Command and Control is TA0011, Impact is TA0040). Techniques start with T and sub-techniques add a dot and a number (T1598.003). Mitigations start with M, and groups start with G.
+
+TECHNIQUE 1: PHISHING FOR INFORMATION (T1598)
+
+Tactic: Reconnaissance. 12 techniques sit under this tactic.
+
+This one surprised me. I expected phishing to be about getting malware onto a machine. Phishing for Information is different. The goal is only to get the victim to give up information, often credentials, that the attacker can use later in targeting. ATT&CK keeps this separate from regular Phishing, which is about executing malicious code.
+
+It can be aimed at one person or company (spearphishing) or sent to many people at once to harvest credentials. It leans on social engineering: posing as a source with a reason to ask, sending several urgent messages, or spoofing the sender's address so both the person and the security tools are fooled.
+
+There are four sub-techniques:
+
+T1598.001 Spearphishing Service. Messages go through third-party services like social media or personal webmail, where security is often looser than in a company. An attacker might make a fake profile and message employees about a job to ask about their environment.
+T1598.002 Spearphishing Attachment. The email carries a file. In some cases the victim is expected to fill in the file and send it back. In others, HTML smuggling is used to show a fake login page.
+T1598.003 Spearphishing Link. The email carries a link, often to a clone of a real login portal. The page shows how URLs can be disguised, for example by using a number in place of an IP address and putting text before an @ symbol that gets ignored. It also mentions tracking pixels, tiny images that tell the attacker when an email was opened.
+T1598.004 Spearphishing Voice. The victim is told to call a phone number, and the attacker collects information on the call.
+
+Real examples are listed on the page. Dragonfly used spearphishing with Microsoft Office attachments to harvest credentials. Star Blizzard first built rapport with targets by email and later sent attachments containing links to credential-stealing sites.
+
+How to reduce the risk:
+Use anti-spoofing and email authentication. SPF lists which servers may send mail for a domain. DKIM signs messages so tampering can be detected. DMARC tells receivers what to do when those checks fail.
+Train users to recognize social engineering.
+
+How to detect it: watch for odd email patterns, such as many accounts getting messages from one unknown sender, and check message headers for spoofed senders.
+
+TECHNIQUE 2: DATA ENCODING (T1132)
+
+Tactic: Command and Control. 18 techniques sit under this tactic.
+
+Command and Control is about the attacker staying in contact with systems they already control. The tactic page explains that attackers commonly try to mimic normal, expected traffic so they are not noticed.
+
+Data Encoding is one way to do that. The attacker encodes the command and control traffic using standard systems like ASCII, Unicode, Base64 or MIME. Some encodings also compress the data, like gzip.
+
+An important point: encoding is not encryption. Anyone can decode Base64, because there is no secret key. It simply makes the content look different, so simple string matching on a security tool will not recognize it. You can try this yourself in a Kali terminal:
+
+echo -n whoami | base64
+echo d2hvYW1p | base64 -d
+
+The first command turns the word whoami into d2hvYW1p. The second turns it back. If an analyst sees strange text like that in traffic, decoding it can reveal what it really says.
+
+How to reduce the risk: network IDS and IPS with signatures that recognize the traffic of known malware.
+
+TECHNIQUE 3: DISK WIPE (T1561)
+
+Tactic: Impact. 15 techniques sit under this tactic.
+
+The Impact page describes this tactic as the adversary trying to manipulate, interrupt or destroy systems and data. Disk Wipe sits at the far end of an attack, where the damage is done.
+
+With direct write access to a disk, the attacker overwrites disk data. It has two sub-techniques, Disk Content Wipe and Disk Structure Wipe, the second of which targets structures like the master boot record. If the master boot record is gone, the computer cannot start. The listed platforms are Linux, network devices, Windows and macOS, and the impact type is availability.
+
+When the goal is to take down a whole organization, wiper malware can have worm-like features. The page says it can spread by using valid accounts, credential dumping and SMB or Windows admin shares. On network devices, an attacker can wipe configuration files with commands like erase.
+
+How to reduce the risk: Mitigation M1053 is data backup. The page asks for IT disaster recovery plans with regular backups, stored off the system and protected from the methods an attacker would use to destroy them. That last part matters. A backup the attacker can reach is just another thing to wipe. It connects back to the business continuity domain from Module 1.
+
+HOW DEFENDERS USE ATT&CK
+
+I have only used it for study so far, but the lab made the uses clear. An analyst can label an alert with the technique it matches, so everyone describes it the same way. A team can compare the techniques that matter to them against the ones they can detect and find gaps. Threat reports can use technique IDs, so they can be compared. And the mitigations and detection ideas on each page give a place to start.
+
+WHAT STAYED WITH ME
+
+The three techniques sit at three different stages: finding out about the target, hiding the communication, and destroying the result. Defending against each one is different too: email authentication and training, network signatures, and backups. There is no single control that covers the whole chain.
+
+Next in the series, Part 3: the day a file named PDF turned out to be a trojan.
+
+
+Thank you.
