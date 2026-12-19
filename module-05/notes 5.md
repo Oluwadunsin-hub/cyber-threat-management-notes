@@ -1,7 +1,5 @@
 # Module 5 Notes: Risk Management and Security Controls
 
-Cyber Threat Management, Cisco Networking Academy
-Started 20 December 2026
 
 This module goes deeper into risk: what it is, how an organization measures it with numbers or with a matrix, how it responds to it, and which security controls it uses to bring it down to a level it can live with.
 
@@ -30,7 +28,7 @@ The four steps:
 3. Respond to the risk. Management ranks and prioritizes threats, and a team decides how to respond to each. A risk can be eliminated, mitigated, transferred or accepted.
 4. Monitor the risk. Keep reviewing how well the eliminate, mitigate and transfer actions are working. Accepted risks need close watching. A risk register is software or a cloud service that records each identified risk with details of the controls or response used.
 
-A wording note for exams. This course uses different words for the same four responses in different places. Module 4 listed avoid, reduce, share and retain. Here the list is eliminate or avoid, mitigate or reduce, transfer or share, and accept or retain. They match one to one.
+This course uses different words for the same four responses in different places. Module 4 listed avoid, reduce, share and retain. Here the list is eliminate or avoid, mitigate or reduce, transfer or share, and accept or retain. They match one to one.
 
 ## Risk assessment
 
