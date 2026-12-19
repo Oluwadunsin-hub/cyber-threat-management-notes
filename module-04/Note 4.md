@@ -1,7 +1,5 @@
 # Module 4 Notes: Endpoint Vulnerability Assessment
 
-Cyber Threat Management, Cisco Networking Academy
-Started 19 December 2026
 
 This module is about knowing what normal looks like on a network and its servers, scoring vulnerabilities so the worst get fixed first, and managing the devices, risks and patches around them.
 
