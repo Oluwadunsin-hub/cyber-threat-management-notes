@@ -55,4 +55,4 @@ The course material belongs to Cisco. These are my own unofficial study notes, a
 
 - GitHub: [Oluwadunsin-hub](https://github.com/Oluwadunsin-hub)
 - X: [@JosephOjoCyber](https://x.com/JosephOjoCyber)
-- LinkedIn: [add your profile link here]
+- LinkedIn: (https://www.linkedin.com/in/josephojocyber)
