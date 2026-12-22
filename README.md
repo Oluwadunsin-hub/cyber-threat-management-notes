@@ -43,7 +43,15 @@ If you spot a mistake in my own notes, please open an issue.
 
 ## Write-ups
 
-I also turned the Module 3 lab into a three-part series on LinkedIn: reading a CVE, thinking like an attacker with MITRE ATT&CK, and investigating a suspicious file with a hash. [Link to the series: add here]
+I also turned the Module 3 lab into a three-part series on LinkedIn: reading a CVE, thinking like an attacker with MITRE ATT&CK, and investigating a suspicious file with a hash.
+
+Link to the series: 
+
+https://lnkd.in/p/dSFX9c9Z
+
+https://lnkd.in/p/dYZPjCW6
+
+https://lnkd.in/p/d63TVUcX
 
 ## Credit
 
